@@ -80,17 +80,17 @@ python train_faces_opencv.py
 
 ---
 
-### 4. Run Face Recognition and Mark Attendance
+### 4. Recognize Faces and Mark Attendance
 
-Now, you can recognize known faces and mark attendance automatically:
+To detect faces in real-time and mark attendance:
 
 ```bash
-python main.py
+python recognize_faces_opencv.py
 ```
 
 - The webcam will open.
-- If a face is detected and recognized, their name will be logged in the `/attendance/<today's-date>.csv` file with the current time.
-- Duplicate entries are avoided for the same person on the same day.
+- If a known face is detected, the person's name and timestamp will be recorded in a CSV file in `/attendance/<today's-date>.csv`.
+- Duplicate entries for the same person on the same day are avoided.
 
 ---
 
@@ -99,22 +99,17 @@ python main.py
 ```
 automated_attendance_opencv/
 │
-├── main.py                    # Main script to run real-time face recognition and mark attendance
-├── capture_faces_opencv.py   # Script to capture face images and save to dataset
-├── train_faces_opencv.py     # Script to extract face features and save them for training
-├── recognize_faces_opencv.py # Handles recognition process (used internally)
-├── utils.py                  # Contains helper functions like mark_attendance()
-├── features.pkl              # Stored face encodings and names (generated after training)
+├── capture_faces_opencv.py       # Script to capture face images and save to dataset
+├── train_faces_opencv.py         # Script to extract face features and save them for training
+├── recognize_faces_opencv.py     # Script to detect and recognize faces in real-time and mark attendance
+├── utils.py                      # Contains helper functions like mark_attendance()
+├── features.pkl                  # Stored face encodings and names (generated after training)
 ├── haarcascade_frontalface_default.xml  # Haar Cascade face detector
-├── requirements.txt          # List of required Python libraries
+├── requirements.txt              # List of required Python libraries
 │
-├── dataset/                  # Folder to store face images organized by name
-│   └── <name>/               # Each user's face images
+├── dataset/                      # Folder to store face images organized by name
+│   └── <name>/                   # Each user's face images
 │
-├── attendance/               # Folder where attendance CSV files are stored by date
-│   └── YYYY-MM-DD.csv        # Auto-generated daily attendance logs
+├── attendance/                   # Folder where attendance CSV files are stored by date
+│   └── YYYY-MM-DD.csv            # Auto-generated daily attendance logs
 ```
-
----
-
-After following the steps above, your system will be fully functional for automated face recognition-based attendance tracking.
